@@ -301,7 +301,8 @@ class UsageStore {
   markBlocked(key, period, now = new Date()) {
     const m = this.model(key, now)
     const t = now.getTime()
-    const bucket = m[period] || m.total
+    const bucketKey = period === 'monthly' ? 'month' : period
+    const bucket = m[bucketKey] || m.total
     bucket.blocked += 1
     bucket.lastBlockedAt = t
     const limits = this.data.limits[key] || emptyLimits()
@@ -317,7 +318,8 @@ class UsageStore {
   blockedCount(key, period = 'total') {
     const m = this.data.models[key]
     if (!m) return 0
-    const bucket = m[period] || m.total
+    const bucketKey = period === 'monthly' ? 'month' : period
+    const bucket = m[bucketKey] || m.total
     return bucket.blocked || 0
   }
 
