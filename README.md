@@ -13,6 +13,9 @@ DeepSeek Harness 本地插件。按提供商和模型查看 token 用量，在�
 
 ![Limits](docs/screenshot-limits.png)
 
+
+> **重要提示**：本插件根据本地已记录的 Token 用量，在请求发出前检查上限；它不是绝对的硬性费用封顶。单次请求跨越上限、多个请求并发、服务商未返回用量、统计数据异常或插件检查失败，都可能导致实际用量超过设定值。同一 API Key 的其他调用也不会被本插件统计。请以服务商账单为准，并结合服务商提供的预算、额度或余额限制使用。Token 上限与人民币费用上限不是同一回事。
+
 ## 使用
 
 1. 在 DSH 的插件页面添加本目录。已有 `dsh-usage-stats` 安装可直接更新并重启 DSH。
@@ -21,6 +24,10 @@ DeepSeek Harness 本地插件。按提供商和模型查看 token 用量，在�
 4. 保留原包名、加载 ID 和数据目录 `plugin-data/dsh-usage-stats/usage.json`。升级无需迁移数据。只统计经过 DSH 的调用，账户总用量以服务商控制台为准。
 
 ## English
+
+> **Important**: This plugin checks limits before dispatch based on locally recorded token usage. It is not an absolute hard spending cap. A single large request, concurrent requests, missing usage data from the provider, corrupted local stats, or a failed check can all let actual usage exceed the limit. Other calls using the same API key are not counted. Always rely on the provider's billing, and combine this with the provider's own budget, quota, or balance limits. A token limit is not the same as a money limit.
+
+
 
 Token Sentinel tracks local token usage by provider and model. It enforces daily, monthly and lifetime limits before dispatch and lets you disable a model or an entire provider.
 

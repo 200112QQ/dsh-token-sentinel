@@ -67,7 +67,7 @@
     "showAll": "Show all providers",
     "loading": "Loading…",
     "noMatches": "No matching providers or models.",
-    "coverage": "Only calls through DSH are counted. Check your provider dashboard for the full account total.",
+    "coverage": "Only calls through DSH are counted; check your provider dashboard for the full total. Limits are checked before dispatch from locally recorded usage and are not an absolute spending cap: large or concurrent requests and missing usage data can exceed them.",
     "privacy": "Usage stays on this device. No full API keys are stored. Calls without usage are counted separately.",
     "more": "Show more models ({shown}/{total})",
     "emptyProvider": "No models listed yet. A model appears here after its first call.",

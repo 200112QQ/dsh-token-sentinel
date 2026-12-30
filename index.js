@@ -106,6 +106,7 @@ class UsageStore {
       if (!existsSync(this.file)) return { version: 1, models: {}, limits: {}, disabled: { keys: {}, providers: {} } }
       const parsed = JSON.parse(readFileSync(this.file, 'utf8'))
       if (!parsed || typeof parsed !== 'object' || parsed.version !== 1) {
+        console.warn('[dsh-usage-stats] usage.json 格式异常，已按空数据启动，上限可能未生效，请检查数据文件。')
         return { version: 1, models: {}, limits: {}, disabled: { keys: {}, providers: {} } }
       }
       return {
@@ -121,7 +122,8 @@ class UsageStore {
               }
             : { keys: {}, providers: {} },
       }
-    } catch {
+    } catch (error) {
+      console.warn(`[dsh-usage-stats] usage.json 读取失败，已按空数据启动，上限可能未生效：${error?.message || error}`)
       return { version: 1, models: {}, limits: {}, disabled: { keys: {}, providers: {} } }
     }
   }
