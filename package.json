@@ -1,0 +1,43 @@
+{
+  "name": "dsh-usage-stats",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Token Sentinel · 用量哨兵 — bilingual local usage tracking, automatic provider discovery and per-model token limits for DeepSeek Harness.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "lib/client.js",
+    "scripts/build-client.mjs"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "prepack": "npm run build"
+  }
+}

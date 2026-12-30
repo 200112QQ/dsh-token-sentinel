@@ -1,0 +1,7 @@
+# dsh-usage-stats bundle patch: inserts the usage-stats plugin row.
+# Limits and usage live in the plugin's own local store (see docs/DETAIL.md);
+# this row carries no configuration.
+- insert:
+    - id: dsh-usage-stats
+      name: 'dsh-usage-stats'
+      config: {}
