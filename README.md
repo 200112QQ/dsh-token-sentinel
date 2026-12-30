@@ -53,3 +53,7 @@ Open **Batch settings** on a provider card. Select models individually or use **
 单模型和批量上限默认以万为单位。可切换到个、千、万、十万、百万、千万或亿。输入 100 并选择「万」，实时预览为 1,000,000 tokens。保存时使用预览中的整数 tokens，重新编辑时自动选择合适的单位。单模型留空或输入 0 可清除对应周期上限，批量清除使用「清除上限」。
 
 Single-model and batch limits default to 10K. The unit menu offers 1, K, 10K, 100K, M, 10M and 100M. For example, 100 × 10K previews and saves 1,000,000 tokens. Existing limits reopen in a suitable unit. Clear an individual limit with a blank or zero, or use **Clear limits** in batch mode.
+
+> This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+>
+> 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库并展示插件信息。
